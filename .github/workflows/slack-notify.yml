@@ -1,11 +1,11 @@
 name: Slack on failure
 
-# Optional: pings Slack only when a CI run ends in failure. It no-ops unless the
-# repo has a SLACK_WEBHOOK_URL secret, so a fork inherits nothing.
-# (workflow_run + if(conclusion == failure) scopes it to failures only.)
+# Optional: pings Slack only when a CI / PyPI-publish run ends in failure. It
+# no-ops unless the repo has a SLACK_WEBHOOK_URL secret, so a fork inherits
+# nothing. (workflow_run + if(conclusion == failure) scopes it to failures only.)
 on:
   workflow_run:
-    workflows: ["CI"]
+    workflows: ["CI", "Publish to PyPI"]
     types: [completed]
 
 permissions:
