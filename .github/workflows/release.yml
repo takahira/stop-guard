@@ -17,6 +17,7 @@ jobs:
     # stray release on a fork/mirror cannot fail (or hijack) the publish step.
     if: github.repository == 'takahira/stop-guard'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: pypi
       url: https://pypi.org/p/stop-guard
